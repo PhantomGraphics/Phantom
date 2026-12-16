@@ -74,6 +74,9 @@ set(CGLIB_BUILD_VIEWERS ON CACHE BOOL "Build CGLib's viewer executables (the sce
 # for every target regardless of who builds the shared core first.
 include_directories(${CMAKE_CURRENT_SOURCE_DIR})
 
+include(${CMAKE_CURRENT_SOURCE_DIR}/cmake/PhantomIdeLayout.cmake)
+phantom_ide_source_groups()
+
 # CGLib's *Core.lib static libraries are consumed by the private CGApp msbuild layer
 # (CGApp/build_cgapp.ps1 -> Phantom2026.sln). Those .vcxproj files resolve every CGLib core
 # lib from build/<preset>/CGLib/. CGLib's own build instead drops each in the subdirectory of
@@ -110,3 +113,5 @@ foreach(extra_project IN LISTS PHANTOM_EXTRA_PROJECTS)
     get_filename_component(extra_name "${extra_project}" NAME)
     add_subdirectory("${extra_project}" "extensions/${extra_name}")
 endforeach()
+
+phantom_ide_layout()
