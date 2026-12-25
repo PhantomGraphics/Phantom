@@ -57,11 +57,11 @@ enable_testing()
 # is already used to build a source directory").
 #
 # CGLib defaults its test suites off when it is add_subdirectory()'d rather than
-# top-level; the superproject wants them, so force the option on before pulling
-# CGLib in. The shared phantom_add_*_core() builders are idempotent, so the
+# top-level; the superproject wants them, so default the options to ON before pulling
+# CGLib in. An explicit -D...=OFF still wins. The shared phantom_add_*_core() builders are idempotent, so the
 # Physics/RayTracer/PointCloud entries reuse whatever CGLib already built.
-set(CGLIB_BUILD_TESTING ON CACHE BOOL "Build CGLib's GoogleTest suites" FORCE)
-set(CGLIB_BUILD_VIEWERS ON CACHE BOOL "Build CGLib's viewer executables (the scenario runners need them)" FORCE)
+option(CGLIB_BUILD_TESTING "Build CGLib's GoogleTest suites" ON)
+option(CGLIB_BUILD_VIEWERS "Build CGLib's viewer executables (the scenario runners need them)" ON)
 
 # Repo-root-relative includes ("CGLib/Math/Core/Vector3d.h", "Physics/Core/
 # RigidBody.h") are the convention across every module here. Each module's own
