@@ -63,16 +63,8 @@ enable_testing()
 option(CGLIB_BUILD_TESTING "Build CGLib's GoogleTest suites" ON)
 option(CGLIB_BUILD_VIEWERS "Build CGLib's viewer executables (the scenario runners need them)" ON)
 
-# Repo-root-relative includes ("CGLib/Math/Core/Vector3d.h", "Physics/Core/
-# RigidBody.h") are the convention across every module here. Each module's own
-# CMakeLists.txt puts its REPO_ROOT (= this directory) on the include path of
-# the targets it owns, but the shared Vulkan-app core libs (VkAppBaseCore,
-# VkRendererCore, ...) are built by whichever module is configured first --
-# CGLib, whose standalone build resolves "CGLib/..." through a generated
-# forwarding-header tree rather than this real parent directory. Anchoring the
-# include path here, before any add_subdirectory(), makes both prefixes resolve
-# for every target regardless of who builds the shared core first.
-include_directories(${CMAKE_CURRENT_SOURCE_DIR})
+# No directory-wide include path here: repo-root-relative includes ("Physics/Core/...")
+# are declared PUBLIC by each *Core target, so linking a target is enough to use its headers.
 
 include(${CMAKE_CURRENT_SOURCE_DIR}/cmake/PhantomIdeLayout.cmake)
 phantom_ide_source_groups()
