@@ -32,6 +32,12 @@ set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_EXTENSIONS OFF)
 
+# fopen, getenv, strncpy and the like are standard C++ and are used by the bundled cgltf / stb as well; MSVC's
+# "use the _s variant" deprecation (C4996) is turned off. Other deprecations (STL4021 etc.) still warn.
+if(MSVC)
+    add_compile_definitions(_CRT_SECURE_NO_WARNINGS)
+endif()
+
 if(NOT CMAKE_BUILD_TYPE AND NOT CMAKE_CONFIGURATION_TYPES)
     # This is normally supplied by CMakePresets.json (windows-debug / windows-release
     # etc.). If it is missing here it usually means a preset re-configure lost it
